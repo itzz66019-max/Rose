@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pick the Petals</title>
+<style>
+  body {
+    margin:0;
+    padding:0;
+    background-color: black;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+  }
+
+  h1 { color:pink; margin-bottom: 30px; }
+  .flower-row { margin: 10px 0; }
+  .flower { font-size:50px; cursor:pointer; margin:0 15px; display:inline-block; }
+  .line-box {
+    margin-top:20px;
+    background-color: rgba(255,192,203,0.3);
+    border-radius:50px;
+    padding:10px 20px;
+    display:inline-block;
+    opacity:0;
+    transition: opacity 0.5s;
+  }
+  .line-box.show { opacity:1; }
+
+  .btn {
+    padding: 15px 50px;
+    background-color: #1e90ff;
+    color: white;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Pick the petals</h1>
+
+<div class="flower-row">
+  <span class="flower" data-line="Falling for you flower by flower">🌸</span>
+  <span class="flower" data-line="With every flower I love you more">🌸</span>
+  <span class="flower" data-line="You are the flower that perfumes my life">🌸</span>
+</div>
+<div class="flower-row">
+  <span class="flower" data-line="You make my world bloom">🌸</span>
+  <span class="flower" data-line="Every flower reminds me of you">🌸</span>
+  <span class="flower" data-line="Forever yours through every fall">🌸</span>
+</div>
+
+<div id="lineContainer"></div>
+
+<button class="btn" onclick="window.location.href='page4.html'">Continue</button>
+
+<script>
+  const flowers = document.querySelectorAll('.flower');
+  const container = document.getElementById('lineContainer');
+  flowers.forEach(flower=>{
+    flower.addEventListener('click',()=>{
+      const box = document.createElement('div');
+      box.className='line-box show';
+      box.textContent = flower.dataset.line;
+      container.appendChild(box);
+      flower.style.visibility='hidden';
+    });
+  });
+</script>
+
+</body>
+</html>

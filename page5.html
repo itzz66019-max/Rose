@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Surprise</title>
+<style>
+  body {
+    margin:0; padding:0;
+    background:black;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+  }
+
+  h1 { color:pink; margin-bottom:10px; }
+  p { color:white; margin-bottom:30px; }
+
+  .heart-circle {
+    font-size:80px;
+    cursor:pointer;
+    animation: beat 1s infinite;
+    display:inline-block;
+    margin-bottom:20px;
+  }
+
+  @keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .btn {
+    padding:15px 50px; background-color:#1e90ff; color:white;
+    font-size:1.5em; border:none; border-radius:50px; cursor:pointer;
+    margin-top:30px;
+  }
+
+  .sparkle {
+    position:absolute; color:#fffacd; font-size:12px; opacity:0;
+    animation:sparkleAnim 1.5s infinite;
+  }
+
+  @keyframes sparkleAnim {
+    0% { opacity:0; transform:translate(0,0) scale(0.5);}
+    50% { opacity:1; transform:translate(3px,-3px) scale(1);}
+    100% { opacity:0; transform:translate(0,0) scale(0.5);}
+  }
+
+</style>
+</head>
+<body>
+
+<h1>A Little Surprise for You</h1>
+<p>Tap the heart to unlock 💫</p>
+<div class="heart-circle" id="heartBtn">💖</div>
+
+<button class="btn" onclick="window.location.href='page6.html'">Continue</button>
+
+<script>
+  // Sparkles around heart
+  for(let i=0;i<20;i++){
+    let s=document.createElement('div');
+    s.className='sparkle';
+    s.textContent='✨';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.animationDelay=Math.random()*2+'s';
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>

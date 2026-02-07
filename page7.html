@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blooming Rose</title>
+<style>
+  body { margin:0;padding:0;background:black;color:white;font-family:Arial;text-align:center; display:flex;flex-direction:column;align-items:center;justify-content:flex-end; min-height:100vh; padding-bottom:80px; overflow:hidden;}
+  .flower-container { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:60vh;}
+  .stem { font-size:50px; transition: font-size 0.5s, margin-bottom 0.5s;}
+  .leaves { font-size:30px; opacity:0; transition:opacity 0.5s; margin-bottom:10px;}
+  .leaves.show { opacity:1;}
+  .rose { font-size:80px; opacity:0; transition:opacity 0.5s, transform 0.5s;}
+  .rose.show { opacity:1; transform: scale(1.1); animation:swayGlow 2s ease-in-out infinite alternate; }
+
+  @keyframes swayGlow{
+    0%{transform:scale(1.1) rotate(-2deg); text-shadow:0 0 5px pink,0 0 10px pink;}
+    50%{transform:scale(1.15) rotate(2deg); text-shadow:0 0 10px pink,0 0 15px pink;}
+    100%{transform:scale(1.1) rotate(-2deg); text-shadow:0 0 5px pink,0 0 10px pink;}
+  }
+
+  .progress-container { width:80%; height:20px; border:2px solid pink; border-radius:50px; margin-top:30px; overflow:hidden;}
+  .progress-fill { height:100%; width:0; background:pink; border-radius:50px; transition: width 0.4s ease;}
+  .heart-btn { font-size:60px; margin-top:30px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<div class="flower-container">
+  <div class="rose" id="rose">🌹</div>
+  <div class="leaves" id="leaves">🌿🌿</div>
+  <div class="stem" id="stem">🥀</div>
+</div>
+
+<div class="progress-container">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<div class="heart-btn" id="heartBtn">❤️</div>
+
+<script>
+const stem=document.getElementById('stem');
+const leaves=document.getElementById('leaves');
+const rose=document.getElementById('rose');
+const progress=document.getElementById('progress');
+const heartBtn=document.getElementById('heartBtn');
+
+let taps=0;
+const maxTaps=4;
+
+heartBtn.addEventListener('click',()=>{
+  taps++;
+  const fillPercent=(taps/maxTaps)*100;
+  progress.style.width=fillPercent+'%';
+
+  if(taps===1){ stem.style.fontSize='70px'; stem.style.marginBottom='10px';}
+  if(taps===2){ leaves.classList.add('show'); stem.style.fontSize='90px'; stem.style.marginBottom='20px';}
+  if(taps===3){ stem.style.fontSize='110px'; stem.style.marginBottom='30px';}
+  if(taps===4){
+    rose.classList.add('show');
+    stem.style.fontSize='120px';
+    stem.style.marginBottom='40px';
+    progress.style.width='100%';
+    setTimeout(()=>{ window.location.href='page9.html'; },1200);
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day</title>
+<style>
+body { 
+  margin:0; padding:0; 
+  background:black; 
+  color:white; 
+  font-family:Arial; 
+  display:flex; 
+  flex-direction:column; 
+  align-items:center; 
+  justify-content:center; 
+  text-align:center; 
+  overflow:hidden; 
+  padding:50px 20px;
+}
+.heart { 
+  position:absolute; 
+  font-size:15px; 
+  color:red; 
+  animation-name:fall; 
+  animation-duration:6s; 
+  animation-timing-function:linear; 
+  animation-iteration-count:infinite;
+}
+@keyframes fall {
+  0%{transform:translateY(-10px);opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(110vh);opacity:0;}
+}
+.sparkle { 
+  position:absolute; 
+  font-size:12px; 
+  color:#fffacd; 
+  opacity:0; 
+  animation-name:sparkleAnim; 
+  animation-duration:2s; 
+  animation-iteration-count:infinite;
+}
+@keyframes sparkleAnim {
+  0%{opacity:0; transform:translate(0,0) scale(0.5);}
+  25%{opacity:1; transform:translate(2px,-2px) scale(1);}
+  50%{opacity:0.8; transform:translate(-2px,2px) scale(0.8);}
+  75%{opacity:1; transform:translate(1px,-1px) scale(1.1);}
+  100%{opacity:0; transform:translate(0,0) scale(0.5);}
+}
+.bloomed-rose { 
+  font-size:150px; 
+  margin-bottom:40px; 
+  z-index:1; 
+  position:relative; 
+  animation:bloomSway 2s ease-in-out infinite alternate; 
+  transform-origin:bottom center;
+}
+@keyframes bloomSway { 
+  0%{transform:scale(1) rotate(-2deg);} 
+  50%{transform:scale(1.05) rotate(2deg);} 
+  100%{transform:scale(1) rotate(-2deg);}
+}
+.info-box { 
+  background-color: rgba(255,192,203,0.1); 
+  border-radius:50px; 
+  padding:40px 30px; 
+  box-shadow:0 0 20px rgba(255,105,180,0.5); 
+  max-width:350px; 
+  z-index:1; 
+  position:relative; 
+  margin-bottom:40px;
+}
+.info-box h1 { color:pink; font-size:2.2em; margin-bottom:15px;}
+.info-box h2 { color:#ff69b4; font-size:2em; margin-bottom:10px;}
+.info-box p { color:white; font-size:1.2em; line-height:1.5;}
+.btn { 
+  background-color:#ff69b4; 
+  color:white; 
+  border:none; 
+  padding:15px 40px; 
+  font-size:1.3em; 
+  border-radius:50px; 
+  cursor:pointer; 
+  text-decoration:none; 
+  transition:transform 0.2s; 
+  z-index:1; 
+  position:relative;
+}
+.btn:hover { transform:scale(1.1);}
+</style>
+</head>
+<body>
+
+<div id="heartsContainer"></div>
+<div id="sparklesContainer"></div>
+
+<div class="bloomed-rose">🌹</div>
+
+<div class="info-box">
+<h1>Happy Rose Day</h1>
+<h2>💖TANIYA💖</h2>
+<p>This Rose is for my Rose</p>
+</div>
+
+<button class="btn">I LOVE YOU JAAN 💝</button>
+
+<script>
+const heartsContainer=document.getElementById('heartsContainer');
+for(let i=0;i<30;i++){
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.textContent='❤️';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDuration=4+Math.random()*3+'s';
+  heart.style.fontSize=10+Math.random()*15+'px';
+  heart.style.animationDelay=Math.random()*5+'s';
+  heartsContainer.appendChild(heart);
+}
+
+const sparklesContainer=document.getElementById('sparklesContainer');
+for(let i=0;i<25;i++){
+  const sparkle=document.createElement('div');
+  sparkle.classList.add('sparkle');
+  sparkle.textContent='✨';
+  sparkle.style.left=50+Math.random()*120-60+'px';
+  sparkle.style.top=-30+Math.random()*60+'px';
+  sparkle.style.animationDelay=Math.random()*2+'s';
+  sparklesContainer.appendChild(sparkle);
+}
+</script>
+
+</body>
+</html>
